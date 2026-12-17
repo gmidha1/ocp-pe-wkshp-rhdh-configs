@@ -9,6 +9,13 @@ metadata:
     argocd.argoproj.io/sync-wave: "-1"
 data:
   app-config-catalog.yaml: |
+    permission:
+      enabled: true
+      rbac:
+        policies-csv-file: /opt/app-root/src/rbac/rbac-policy.csv
+        conditionalPoliciesFile: /opt/app-root/src/rbac/rbac-conditional-policies.yaml
+        policyFileReload: true
+
     integrations:
       github:
         - host: github.parasol.com
